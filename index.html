@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GameHub Showcase Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <title>MASTERLAGA — Browser Gaming Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-gradient: radial-gradient(circle at 60% 45%, #3d3115 0%, #141108 55%, #070604 100%);
@@ -44,7 +44,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
@@ -55,38 +55,38 @@
     }
 
     .splash-logo {
-      font-size: clamp(32px, 6vw, 56px);
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(34px, 7vw, 64px);
       font-weight: 900;
-      letter-spacing: 6px;
-      color: #fff;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #f3d285 60%, #ff9d2e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-transform: uppercase;
+      filter: drop-shadow(0 0 24px rgba(243, 210, 133, 0.35));
       animation: pulseLogo 1.4s ease-in-out infinite alternate;
-    }
-
-    .splash-logo span {
-      color: #f3d285;
     }
 
     .splash-sub {
       font-size: 12px;
-      letter-spacing: 4px;
-      color: #888;
+      letter-spacing: 5px;
+      color: #8b8b96;
       text-transform: uppercase;
     }
 
     .loader-bar {
-      width: 220px;
+      width: 240px;
       height: 4px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 99px;
       overflow: hidden;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .loader-progress {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, #f3d285, #fff);
+      background: linear-gradient(90deg, #f3d285, #ffffff);
       border-radius: 99px;
       animation: loadBar 1.6s ease forwards;
     }
@@ -106,10 +106,11 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 18vw;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13vw;
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.03);
-      letter-spacing: 12px;
+      color: rgba(255, 255, 255, 0.025);
+      letter-spacing: 14px;
       pointer-events: none;
       z-index: 0;
       white-space: nowrap;
@@ -129,14 +130,20 @@
     }
 
     .logo {
+      font-family: 'Orbitron', sans-serif;
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 1.5px;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 2.5px;
       color: var(--accent);
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
       transition: color 0.5s ease;
+    }
+
+    .logo span {
+      color: #fff;
     }
 
     .nav-pill {
@@ -314,7 +321,7 @@
     }
 
     .game-title {
-      font-size: clamp(32px, 4vw, 52px);
+      font-size: clamp(32px, 4vw, 50px);
       font-weight: 900;
       line-height: 1.05;
       text-transform: uppercase;
@@ -324,7 +331,7 @@
       font-size: 14px;
       line-height: 1.6;
       color: var(--text-muted);
-      max-width: 380px;
+      max-width: 390px;
     }
 
     .action-row {
@@ -358,9 +365,10 @@
     }
 
     .status-text {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #fff;
+      letter-spacing: 1px;
     }
 
     /* Center Hero Artwork */
@@ -447,17 +455,20 @@
 
     .thumb-list {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
       background: var(--glass);
       padding: 12px;
       border-radius: 20px;
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(10px);
+      max-width: 320px;
     }
 
     .thumb-item {
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
@@ -469,7 +480,7 @@
     .thumb-item.active {
       border-color: var(--accent);
       opacity: 1;
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
     .thumb-item img {
@@ -531,6 +542,7 @@
       .info-panel { align-items: center; }
       .game-desc { max-width: 100%; }
       .right-panel { align-items: center; }
+      .thumb-list { justify-content: center; }
       footer { justify-content: center; padding: 20px; }
     }
   </style>
@@ -539,17 +551,17 @@
 
   <!-- Splash Screen Pembuka -->
   <div id="splash-screen">
-    <div class="splash-logo">GAME<span>HUB</span></div>
+    <div class="splash-logo">MASTERLAGA</div>
     <div class="splash-sub">Browser Gaming Showcase</div>
     <div class="loader-bar">
       <div class="loader-progress"></div>
     </div>
   </div>
 
-  <div class="bg-watermark">GAMING</div>
+  <div class="bg-watermark">MASTERLAGA</div>
 
   <header>
-    <div class="logo">🎮 GAMEHUB</div>
+    <div class="logo">MASTER<span>LAGA</span></div>
     <nav class="nav-pill" id="nav-tabs"></nav>
     <div class="header-right">
       <div class="search-wrapper">
@@ -557,19 +569,19 @@
         <input type="text" id="search-input" class="search-input" placeholder="Cari game...">
         <div class="search-results" id="search-results"></div>
       </div>
-      <span class="badge-count" id="game-counter">1 / 3</span>
+      <span class="badge-count" id="game-counter">1 / 4</span>
     </div>
   </header>
 
   <main>
     <!-- Kiri: Detail Game & Tombol Play -->
     <section class="info-panel" id="info-panel">
-      <div class="category-tag" id="game-category">BROWSER GAME</div>
-      <h1 class="game-title" id="game-title">GTA SAN ANDREAS</h1>
+      <div class="category-tag" id="game-category">ACTION • OPEN WORLD</div>
+      <h1 class="game-title" id="game-title">GTA V</h1>
       <p class="game-desc" id="game-desc">Deskripsi singkat game.</p>
       <div class="action-row">
         <a href="#" target="_blank" class="btn-play" id="btn-play">▶ PLAY NOW</a>
-        <span class="status-text" id="game-badge">FREE</span>
+        <span class="status-text" id="game-badge">POPULAR</span>
       </div>
     </section>
 
@@ -577,7 +589,7 @@
     <section class="hero-stage">
       <div class="hero-card" id="hero-card">
         <img src="" alt="Game Cover" id="hero-img">
-        <span class="hero-overlay-label" id="hero-platform">WEB BROWSER</span>
+        <span class="hero-overlay-label" id="hero-platform">STORY MODE</span>
       </div>
       <div class="slider-controls">
         <button class="btn-arrow" id="btn-prev" title="Sebelumnya">←</button>
@@ -598,8 +610,8 @@
     </div>
     <div class="stats-group">
       <div class="stat-box">
-        <h3 id="stat-1">60 FPS</h3>
-        <p>Performa Web</p>
+        <h3 id="stat-1">STORY</h3>
+        <p>Mode Tersedia</p>
       </div>
       <div class="stat-box">
         <h3 id="stat-2">ONLINE</h3>
@@ -610,32 +622,33 @@
 
   <script>
     // ========================================================
-    // DAFTAR GAME ANDA: Ganti link, gambar, dan warna di sini
+    // DAFTAR GAME MASTERLAGA
+    // Kamu bisa ganti URL gambar (image:) dengan file lokalmu
     // ========================================================
     const gamesData = [
       {
-        tab: "GTA SA",
+        tab: "GTA V",
         category: "ACTION • OPEN WORLD",
-        title: "GTA SAN ANDREAS",
-        desc: "Jelajahi kota Los Santos langsung dari browser Anda tanpa perlu download file besar. Dukungan kontrol keyboard dan gamepad.",
-        link: "https://bitrunlog.com/",
-        badge: "POPULAR",
-        platform: "WEB PORT",
-        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
-        bg: "radial-gradient(circle at 60% 45%, #4a3b14 0%, #171308 55%, #070604 100%)",
-        accent: "#f3d285",
-        accentDark: "#241b05",
-        stat1: "60 FPS",
+        title: "GTA V",
+        desc: "Rasakan pengalaman mode cerita Los Santos langsung dari browser kamu tanpa perlu download file besar.",
+        link: "https://v2.fiveplay.lol/game.html?mode=story&cfg=1",
+        badge: "HOT",
+        platform: "STORY MODE",
+        image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
+        bg: "radial-gradient(circle at 60% 45%, #16422c 0%, #0a1f15 55%, #040a07 100%)",
+        accent: "#5ce69b",
+        accentDark: "#062615",
+        stat1: "STORY",
         stat2: "ONLINE"
       },
       {
         tab: "PES 2014",
         category: "SPORTS • FOOTBALL",
-        title: "PES 2014 WEB",
-        desc: "Pertandingan sepak bola klasik langsung di layar browser. Pilih tim favorit dan mainkan turnamen seru sekarang juga.",
-        link: "https://bitrunlog.com/pes-2014-web-online-juega-gratis-en-el-navegador/",
-        badge: "FREE",
-        platform: "MULTIPLAYER",
+        title: "PES 2014",
+        desc: "Pertandingan sepak bola klasik langsung di layar browser. Pilih klub favorit dan menangkan setiap laga.",
+        link: "https://pes14.online/",
+        badge: "CLASSIC",
+        platform: "WEB FOOTBALL",
         image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
         bg: "radial-gradient(circle at 60% 45%, #123e5c 0%, #0a1b2b 55%, #04080f 100%)",
         accent: "#6ec6ff",
@@ -644,23 +657,55 @@
         stat2: "READY"
       },
       {
-        tab: "GTA V",
-        category: "CONSOLE PORT • ACTION",
-        title: "GTA V BROWSER",
-        desc: "Versi port web dengan grafis optimal untuk browser modern. Klik tombol Play Now untuk langsung diarahkan ke halaman game.",
-        link: "https://bitrunlog.com/",
-        badge: "NEW",
-        platform: "64-BIT WASM",
-        image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
-        bg: "radial-gradient(circle at 60% 45%, #4d1919 0%, #1c0c0c 55%, #080404 100%)",
-        accent: "#ff8a8a",
-        accentDark: "#2b0909",
-        stat1: "LOW LAG",
+        tab: "COD BO",
+        category: "FPS • TACTICAL SHOOTER",
+        title: "CALL OF DUTY: BLACK OPS",
+        desc: "Aksi tembak-menembak taktis penuh adrenalin. Masuk ke medan tempur klasik langsung lewat browser.",
+        link: "https://blackops.gamingretro.online/",
+        badge: "ACTION",
+        platform: "RETRO FPS",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+        bg: "radial-gradient(circle at 60% 45%, #4d1b1b 0%, #1d0b0b 55%, #080404 100%)",
+        accent: "#ff8566",
+        accentDark: "#2b0b04",
+        stat1: "60 FPS",
         stat2: "ACTIVE"
+      },
+      {
+        tab: "BULLY",
+        category: "ADVENTURE • SCHOOL",
+        title: "BULLY",
+        desc: "Ikuti petualangan Jimmy Hopkins di Akademi Bullworth (Canis Canem Edit). Penuh misi seru dan nostalgia.",
+        link: "https://bigpicture.playtab.fun/game/canis-canem-edit-bully",
+        badge: "NOSTALGIA",
+        platform: "CANIS CANEM EDIT",
+        image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80",
+        bg: "radial-gradient(circle at 60% 45%, #4a3b14 0%, #171308 55%, #070604 100%)",
+        accent: "#f3d285",
+        accentDark: "#241b05",
+        stat1: "FULL",
+        stat2: "ONLINE"
       }
     ];
 
     let currentIndex = 0;
+
+    // Efek suara klik ala konsol (Web Audio API)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playClickSound(freq = 520, duration = 0.06) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.4, audioCtx.currentTime + duration);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
 
     // Hilangkan Splash Screen setelah 1.8 detik
     window.addEventListener('load', () => {
@@ -720,6 +765,7 @@
 
     function selectGame(index) {
       if (index === currentIndex) return;
+      playClickSound(540);
       currentIndex = index;
       updateUI(currentIndex);
     }
@@ -762,7 +808,6 @@
       searchResults.classList.remove('show');
     }
 
-    // Tutup hasil pencarian jika klik di luar
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.search-wrapper')) {
         searchResults.classList.remove('show');
@@ -770,16 +815,21 @@
     });
 
     document.getElementById('btn-next').addEventListener('click', () => {
+      playClickSound(620);
       currentIndex = (currentIndex + 1) % gamesData.length;
       updateUI(currentIndex);
     });
 
     document.getElementById('btn-prev').addEventListener('click', () => {
+      playClickSound(420);
       currentIndex = (currentIndex - 1 + gamesData.length) % gamesData.length;
       updateUI(currentIndex);
     });
 
-    // Dukungan tombol panah keyboard (nonaktif saat mengetik di search bar)
+    document.getElementById('btn-play').addEventListener('click', () => {
+      playClickSound(780, 0.12);
+    });
+
     window.addEventListener('keydown', (e) => {
       if (document.activeElement === searchInput) return;
       if (e.key === 'ArrowRight') document.getElementById('btn-next').click();
