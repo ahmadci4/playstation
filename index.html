@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Showcase Hub</title>
+  <title>GameHub Showcase Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -34,6 +34,72 @@
       transition: background 0.7s ease;
     }
 
+    /* ================= SPLASH SCREEN ================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: #070709;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #fff;
+      text-transform: uppercase;
+      animation: pulseLogo 1.4s ease-in-out infinite alternate;
+    }
+
+    .splash-logo span {
+      color: #f3d285;
+    }
+
+    .splash-sub {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    .loader-bar {
+      width: 220px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .loader-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f3d285, #fff);
+      border-radius: 99px;
+      animation: loadBar 1.6s ease forwards;
+    }
+
+    @keyframes pulseLogo {
+      from { transform: scale(0.96); opacity: 0.85; }
+      to { transform: scale(1.03); opacity: 1; }
+    }
+
+    @keyframes loadBar {
+      to { width: 100%; }
+    }
+
     /* Background Giant Watermark */
     .bg-watermark {
       position: fixed;
@@ -53,11 +119,13 @@
     /* Header Navbar */
     header {
       position: relative;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 48px;
+      padding: 22px 48px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -73,10 +141,10 @@
 
     .nav-pill {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      padding: 10px 28px;
+      padding: 10px 24px;
       border-radius: 999px;
       backdrop-filter: blur(12px);
     }
@@ -96,18 +164,116 @@
       color: #fff;
     }
 
-    .nav-right {
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      padding: 9px 16px 9px 36px;
+      border-radius: 999px;
       font-size: 13px;
-      color: var(--text-muted);
+      width: 210px;
+      outline: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      width: 250px;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .search-results {
+      position: absolute;
+      top: 115%;
+      right: 0;
+      width: 260px;
+      background: rgba(15, 15, 20, 0.95);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .search-results.show {
+      display: block;
+    }
+
+    .search-item {
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.2s;
+    }
+
+    .search-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-item:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .search-item img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .search-item-info h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .search-item-info p {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .search-empty {
+      padding: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
     }
 
     .badge-count {
       background: var(--accent);
       color: var(--accent-dark);
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 12px;
@@ -353,8 +519,10 @@
 
     /* Responsive Mobile */
     @media (max-width: 960px) {
-      header { padding: 18px 24px; }
+      header { padding: 18px 24px; justify-content: center; }
       .nav-pill { display: none; }
+      .search-input { width: 180px; }
+      .search-input:focus { width: 200px; }
       main {
         grid-template-columns: 1fr;
         text-align: center;
@@ -369,13 +537,26 @@
 </head>
 <body>
 
+  <!-- Splash Screen Pembuka -->
+  <div id="splash-screen">
+    <div class="splash-logo">GAME<span>HUB</span></div>
+    <div class="splash-sub">Browser Gaming Showcase</div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+
   <div class="bg-watermark">GAMING</div>
 
   <header>
-    <div class="logo">🎮 MASTERLAGA</div>
+    <div class="logo">🎮 GAMEHUB</div>
     <nav class="nav-pill" id="nav-tabs"></nav>
-    <div class="nav-right">
-      <span>Online Portal</span>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Cari game...">
+        <div class="search-results" id="search-results"></div>
+      </div>
       <span class="badge-count" id="game-counter">1 / 3</span>
     </div>
   </header>
@@ -437,7 +618,7 @@
         category: "ACTION • OPEN WORLD",
         title: "GTA SAN ANDREAS",
         desc: "Jelajahi kota Los Santos langsung dari browser Anda tanpa perlu download file besar. Dukungan kontrol keyboard dan gamepad.",
-        link: "https://bitrunlog.com/", // <-- Ganti dengan link game spesifik Anda
+        link: "https://bitrunlog.com/",
         badge: "POPULAR",
         platform: "WEB PORT",
         image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
@@ -452,7 +633,7 @@
         category: "SPORTS • FOOTBALL",
         title: "PES 2014 WEB",
         desc: "Pertandingan sepak bola klasik langsung di layar browser. Pilih tim favorit dan mainkan turnamen seru sekarang juga.",
-        link: "https://bitrunlog.com/pes-2014-web-online-juega-gratis-en-el-navegador/", // <-- Ganti dengan link game Anda
+        link: "https://bitrunlog.com/pes-2014-web-online-juega-gratis-en-el-navegador/",
         badge: "FREE",
         platform: "MULTIPLAYER",
         image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
@@ -467,7 +648,7 @@
         category: "CONSOLE PORT • ACTION",
         title: "GTA V BROWSER",
         desc: "Versi port web dengan grafis optimal untuk browser modern. Klik tombol Play Now untuk langsung diarahkan ke halaman game.",
-        link: "https://bitrunlog.com/", // <-- Ganti dengan link game Anda
+        link: "https://bitrunlog.com/",
         badge: "NEW",
         platform: "64-BIT WASM",
         image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
@@ -481,12 +662,20 @@
 
     let currentIndex = 0;
 
-    // Inisialisasi elemen
+    // Hilangkan Splash Screen setelah 1.8 detik
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hidden');
+      }, 1800);
+    });
+
     const root = document.documentElement;
     const infoPanel = document.getElementById('info-panel');
     const heroCard = document.getElementById('hero-card');
     const navTabs = document.getElementById('nav-tabs');
     const thumbList = document.getElementById('thumb-list');
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
 
     function renderNavigation() {
       navTabs.innerHTML = gamesData.map((g, i) => 
@@ -503,17 +692,14 @@
     function updateUI(index) {
       const game = gamesData[index];
 
-      // Animasi fade out singkat
       infoPanel.classList.add('fade');
       heroCard.classList.add('fade');
 
       setTimeout(() => {
-        // Ubah tema warna dinamis
         root.style.setProperty('--bg-gradient', game.bg);
         root.style.setProperty('--accent', game.accent);
         root.style.setProperty('--accent-dark', game.accentDark);
 
-        // Ubah isi konten
         document.getElementById('game-category').textContent = game.category;
         document.getElementById('game-title').textContent = game.title;
         document.getElementById('game-desc').textContent = game.desc;
@@ -527,7 +713,6 @@
 
         renderNavigation();
 
-        // Fade in kembali
         infoPanel.classList.remove('fade');
         heroCard.classList.remove('fade');
       }, 220);
@@ -539,6 +724,51 @@
       updateUI(currentIndex);
     }
 
+    // Fitur Pencarian Game
+    searchInput.addEventListener('input', (e) => {
+      const keyword = e.target.value.toLowerCase().trim();
+      if (!keyword) {
+        searchResults.classList.remove('show');
+        return;
+      }
+
+      const filtered = gamesData
+        .map((game, index) => ({ ...game, originalIndex: index }))
+        .filter(g => 
+          g.title.toLowerCase().includes(keyword) || 
+          g.category.toLowerCase().includes(keyword) ||
+          g.tab.toLowerCase().includes(keyword)
+        );
+
+      if (filtered.length === 0) {
+        searchResults.innerHTML = `<div class="search-empty">Game tidak ditemukan</div>`;
+      } else {
+        searchResults.innerHTML = filtered.map(g => `
+          <div class="search-item" onclick="pickFromSearch(${g.originalIndex})">
+            <img src="${g.image}" alt="${g.title}">
+            <div class="search-item-info">
+              <h4>${g.title}</h4>
+              <p>${g.category}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      searchResults.classList.add('show');
+    });
+
+    function pickFromSearch(index) {
+      selectGame(index);
+      searchInput.value = '';
+      searchResults.classList.remove('show');
+    }
+
+    // Tutup hasil pencarian jika klik di luar
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrapper')) {
+        searchResults.classList.remove('show');
+      }
+    });
+
     document.getElementById('btn-next').addEventListener('click', () => {
       currentIndex = (currentIndex + 1) % gamesData.length;
       updateUI(currentIndex);
@@ -549,13 +779,13 @@
       updateUI(currentIndex);
     });
 
-    // Dukungan tombol panah keyboard
+    // Dukungan tombol panah keyboard (nonaktif saat mengetik di search bar)
     window.addEventListener('keydown', (e) => {
+      if (document.activeElement === searchInput) return;
       if (e.key === 'ArrowRight') document.getElementById('btn-next').click();
       if (e.key === 'ArrowLeft') document.getElementById('btn-prev').click();
     });
 
-    // Jalankan pertama kali
     renderNavigation();
     updateUI(0);
   </script>
