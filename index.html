@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Showcase Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 60% 45%, #3d3115 0%, #141108 55%, #070604 100%);
+      --accent: #f3d285;
+      --accent-dark: #2b2109;
+      --text-main: #ffffff;
+      --text-muted: #b8b8c2;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.7s ease;
+    }
+
+    /* Background Giant Watermark */
+    .bg-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18vw;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.03);
+      letter-spacing: 12px;
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* Header Navbar */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+
+    .nav-pill {
+      display: flex;
+      gap: 24px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 10px 28px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-pill button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .nav-pill button:hover,
+    .nav-pill button.active {
+      color: #fff;
+    }
+
+    .nav-right {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-count {
+      background: var(--accent);
+      color: var(--accent-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    /* Main Stage */
+    main {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.7fr;
+      align-items: center;
+      padding: 0 48px;
+      gap: 24px;
+    }
+
+    /* Left Info Panel */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .info-panel.fade {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    .category-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .game-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .game-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 380px;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .btn-play {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s, filter 0.2s, background 0.5s;
+    }
+
+    .btn-play:hover {
+      transform: scale(1.05);
+      filter: brightness(1.08);
+    }
+
+    .status-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Center Hero Artwork */
+    .hero-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 3;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    .hero-card.fade {
+      opacity: 0;
+      transform: scale(0.92) rotate(-2deg);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* Arrow Controls */
+    .slider-controls {
+      display: flex;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .btn-arrow {
+      width: 56px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.5s ease;
+    }
+
+    .btn-arrow:hover {
+      transform: scale(1.1);
+    }
+
+    /* Right Mini Thumbnails */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .thumb-list {
+      display: flex;
+      gap: 12px;
+      background: var(--glass);
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .thumb-item {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.5;
+      transition: all 0.3s ease;
+    }
+
+    .thumb-item.active {
+      border-color: var(--accent);
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Footer Stats Cards */
+    footer {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 20px 48px 32px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      padding: 16px 24px;
+      border-radius: 18px;
+      min-width: 140px;
+    }
+
+    .stat-box h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+
+    .stat-box p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 960px) {
+      header { padding: 18px 24px; }
+      .nav-pill { display: none; }
+      main {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px 24px;
+      }
+      .info-panel { align-items: center; }
+      .game-desc { max-width: 100%; }
+      .right-panel { align-items: center; }
+      footer { justify-content: center; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-watermark">GAMING</div>
+
+  <header>
+    <div class="logo">🎮 MASTERLAGA</div>
+    <nav class="nav-pill" id="nav-tabs"></nav>
+    <div class="nav-right">
+      <span>Online Portal</span>
+      <span class="badge-count" id="game-counter">1 / 3</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Kiri: Detail Game & Tombol Play -->
+    <section class="info-panel" id="info-panel">
+      <div class="category-tag" id="game-category">BROWSER GAME</div>
+      <h1 class="game-title" id="game-title">GTA SAN ANDREAS</h1>
+      <p class="game-desc" id="game-desc">Deskripsi singkat game.</p>
+      <div class="action-row">
+        <a href="#" target="_blank" class="btn-play" id="btn-play">▶ PLAY NOW</a>
+        <span class="status-text" id="game-badge">FREE</span>
+      </div>
+    </section>
+
+    <!-- Tengah: Artwork Utama & Tombol Panah -->
+    <section class="hero-stage">
+      <div class="hero-card" id="hero-card">
+        <img src="" alt="Game Cover" id="hero-img">
+        <span class="hero-overlay-label" id="hero-platform">WEB BROWSER</span>
+      </div>
+      <div class="slider-controls">
+        <button class="btn-arrow" id="btn-prev" title="Sebelumnya">←</button>
+        <button class="btn-arrow" id="btn-next" title="Berikutnya">→</button>
+      </div>
+    </section>
+
+    <!-- Kanan: Pilihan Thumbnail Cepat -->
+    <aside class="right-panel">
+      <div class="thumb-list" id="thumb-list"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="stat-box">
+      <h3 id="stat-mode">Instant Play</h3>
+      <p>Tanpa instalasi di perangkat</p>
+    </div>
+    <div class="stats-group">
+      <div class="stat-box">
+        <h3 id="stat-1">60 FPS</h3>
+        <p>Performa Web</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="stat-2">ONLINE</h3>
+        <p>Server Status</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========================================================
+    // DAFTAR GAME ANDA: Ganti link, gambar, dan warna di sini
+    // ========================================================
+    const gamesData = [
+      {
+        tab: "GTA SA",
+        category: "ACTION • OPEN WORLD",
+        title: "GTA SAN ANDREAS",
+        desc: "Jelajahi kota Los Santos langsung dari browser Anda tanpa perlu download file besar. Dukungan kontrol keyboard dan gamepad.",
+        link: "https://bitrunlog.com/", // <-- Ganti dengan link game spesifik Anda
+        badge: "POPULAR",
+        platform: "WEB PORT",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+        bg: "radial-gradient(circle at 60% 45%, #4a3b14 0%, #171308 55%, #070604 100%)",
+        accent: "#f3d285",
+        accentDark: "#241b05",
+        stat1: "60 FPS",
+        stat2: "ONLINE"
+      },
+      {
+        tab: "PES 2014",
+        category: "SPORTS • FOOTBALL",
+        title: "PES 2014 WEB",
+        desc: "Pertandingan sepak bola klasik langsung di layar browser. Pilih tim favorit dan mainkan turnamen seru sekarang juga.",
+        link: "https://bitrunlog.com/pes-2014-web-online-juega-gratis-en-el-navegador/", // <-- Ganti dengan link game Anda
+        badge: "FREE",
+        platform: "MULTIPLAYER",
+        image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+        bg: "radial-gradient(circle at 60% 45%, #123e5c 0%, #0a1b2b 55%, #04080f 100%)",
+        accent: "#6ec6ff",
+        accentDark: "#062133",
+        stat1: "HD WEB",
+        stat2: "READY"
+      },
+      {
+        tab: "GTA V",
+        category: "CONSOLE PORT • ACTION",
+        title: "GTA V BROWSER",
+        desc: "Versi port web dengan grafis optimal untuk browser modern. Klik tombol Play Now untuk langsung diarahkan ke halaman game.",
+        link: "https://bitrunlog.com/", // <-- Ganti dengan link game Anda
+        badge: "NEW",
+        platform: "64-BIT WASM",
+        image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
+        bg: "radial-gradient(circle at 60% 45%, #4d1919 0%, #1c0c0c 55%, #080404 100%)",
+        accent: "#ff8a8a",
+        accentDark: "#2b0909",
+        stat1: "LOW LAG",
+        stat2: "ACTIVE"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    // Inisialisasi elemen
+    const root = document.documentElement;
+    const infoPanel = document.getElementById('info-panel');
+    const heroCard = document.getElementById('hero-card');
+    const navTabs = document.getElementById('nav-tabs');
+    const thumbList = document.getElementById('thumb-list');
+
+    function renderNavigation() {
+      navTabs.innerHTML = gamesData.map((g, i) => 
+        `<button class="${i === currentIndex ? 'active' : ''}" onclick="selectGame(${i})">${g.tab}</button>`
+      ).join('');
+
+      thumbList.innerHTML = gamesData.map((g, i) => 
+        `<div class="thumb-item ${i === currentIndex ? 'active' : ''}" onclick="selectGame(${i})">
+          <img src="${g.image}" alt="${g.title}">
+        </div>`
+      ).join('');
+    }
+
+    function updateUI(index) {
+      const game = gamesData[index];
+
+      // Animasi fade out singkat
+      infoPanel.classList.add('fade');
+      heroCard.classList.add('fade');
+
+      setTimeout(() => {
+        // Ubah tema warna dinamis
+        root.style.setProperty('--bg-gradient', game.bg);
+        root.style.setProperty('--accent', game.accent);
+        root.style.setProperty('--accent-dark', game.accentDark);
+
+        // Ubah isi konten
+        document.getElementById('game-category').textContent = game.category;
+        document.getElementById('game-title').textContent = game.title;
+        document.getElementById('game-desc').textContent = game.desc;
+        document.getElementById('game-badge').textContent = game.badge;
+        document.getElementById('hero-img').src = game.image;
+        document.getElementById('hero-platform').textContent = game.platform;
+        document.getElementById('btn-play').href = game.link;
+        document.getElementById('game-counter').textContent = `${index + 1} / ${gamesData.length}`;
+        document.getElementById('stat-1').textContent = game.stat1;
+        document.getElementById('stat-2').textContent = game.stat2;
+
+        renderNavigation();
+
+        // Fade in kembali
+        infoPanel.classList.remove('fade');
+        heroCard.classList.remove('fade');
+      }, 220);
+    }
+
+    function selectGame(index) {
+      if (index === currentIndex) return;
+      currentIndex = index;
+      updateUI(currentIndex);
+    }
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % gamesData.length;
+      updateUI(currentIndex);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + gamesData.length) % gamesData.length;
+      updateUI(currentIndex);
+    });
+
+    // Dukungan tombol panah keyboard
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') document.getElementById('btn-next').click();
+      if (e.key === 'ArrowLeft') document.getElementById('btn-prev').click();
+    });
+
+    // Jalankan pertama kali
+    renderNavigation();
+    updateUI(0);
+  </script>
+</body>
+</html>
