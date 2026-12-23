@@ -528,6 +528,81 @@
       margin-top: 4px;
     }
 
+    /* ================= MODAL GAME FULLSCREEN ================= */
+    #game-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 99999;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 18px;
+      background: #0a0a0d;
+      border-bottom: 1px solid #222;
+    }
+
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      color: #f3d285;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .modal-title .brand-white {
+      color: #fff;
+    }
+
+    .modal-title .game-name {
+      color: #aaa;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-modal {
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .btn-modal:hover {
+      opacity: 0.85;
+    }
+
+    .btn-fs {
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+    }
+
+    .btn-close {
+      background: #e11d48;
+      color: #fff;
+    }
+
+    #game-iframe {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000;
+    }
+
     /* Responsive Mobile */
     @media (max-width: 960px) {
       header { padding: 18px 24px; justify-content: center; }
@@ -580,7 +655,7 @@
       <h1 class="game-title" id="game-title">GTA V</h1>
       <p class="game-desc" id="game-desc">Deskripsi singkat game.</p>
       <div class="action-row">
-        <a href="#" target="_blank" class="btn-play" id="btn-play">▶ PLAY NOW</a>
+        <a href="#" class="btn-play" id="btn-play">▶ PLAY NOW</a>
         <span class="status-text" id="game-badge">POPULAR</span>
       </div>
     </section>
@@ -619,6 +694,20 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal Layar Game Fullscreen -->
+  <div id="game-modal">
+    <div class="modal-header">
+      <span class="modal-title">
+        MASTER<span class="brand-white">LAGA</span> — <span id="modal-game-title" class="game-name">GAME</span>
+      </span>
+      <div class="modal-actions">
+        <button class="btn-modal btn-fs" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+        <button class="btn-modal btn-close" onclick="closeGameModal()">✕ Tutup</button>
+      </div>
+    </div>
+    <iframe id="game-iframe" src="" allowfullscreen allow="autoplay; fullscreen; gamepad"></iframe>
+  </div>
 
   <script>
     // ========================================================
@@ -722,6 +811,12 @@
     const searchInput = document.getElementById('search-input');
     const searchResults = document.getElementById('search-results');
 
+    // Elemen Modal Fullscreen
+    const btnPlay = document.getElementById('btn-play');
+    const gameModal = document.getElementById('game-modal');
+    const gameIframe = document.getElementById('game-iframe');
+    const modalTitle = document.getElementById('modal-game-title');
+
     function renderNavigation() {
       navTabs.innerHTML = gamesData.map((g, i) => 
         `<button class="${i === currentIndex ? 'active' : ''}" onclick="selectGame(${i})">${g.tab}</button>`
@@ -751,7 +846,6 @@
         document.getElementById('game-badge').textContent = game.badge;
         document.getElementById('hero-img').src = game.image;
         document.getElementById('hero-platform').textContent = game.platform;
-        document.getElementById('btn-play').href = game.link;
         document.getElementById('game-counter').textContent = `${index + 1} / ${gamesData.length}`;
         document.getElementById('stat-1').textContent = game.stat1;
         document.getElementById('stat-2').textContent = game.stat2;
@@ -768,6 +862,38 @@
       playClickSound(540);
       currentIndex = index;
       updateUI(currentIndex);
+    }
+
+    // Buka Game di Modal Fullscreen
+    btnPlay.addEventListener('click', (e) => {
+      e.preventDefault();
+      const game = gamesData[currentIndex];
+      playClickSound(780, 0.12);
+      modalTitle.textContent = game.title;
+      gameIframe.src = game.link;
+      gameModal.style.display = 'flex';
+
+      if (gameModal.requestFullscreen) {
+        gameModal.requestFullscreen().catch(() => {});
+      } else if (gameModal.webkitRequestFullscreen) {
+        gameModal.webkitRequestFullscreen();
+      }
+    });
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        gameModal.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function closeGameModal() {
+      gameIframe.src = '';
+      gameModal.style.display = 'none';
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
     }
 
     // Fitur Pencarian Game
@@ -826,12 +952,8 @@
       updateUI(currentIndex);
     });
 
-    document.getElementById('btn-play').addEventListener('click', () => {
-      playClickSound(780, 0.12);
-    });
-
     window.addEventListener('keydown', (e) => {
-      if (document.activeElement === searchInput) return;
+      if (document.activeElement === searchInput || gameModal.style.display === 'flex') return;
       if (e.key === 'ArrowRight') document.getElementById('btn-next').click();
       if (e.key === 'ArrowLeft') document.getElementById('btn-prev').click();
     });
