@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MASTERLAGA — Browser Gaming Showcase</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
   <!-- Manifest & Ikon Aplikasi (PWA) -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="images/logo-192.png">
   <link rel="apple-touch-icon" href="images/logo-192.png">
   <meta name="theme-color" content="#070709">
 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-gradient: radial-gradient(circle at 60% 45%, #16422c 0%, #0a1f15 55%, #040a07 100%);
@@ -120,6 +121,115 @@
       to { width: 100%; }
     }
 
+    /* ================= ACCESS CODE LOCK SCREEN ================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, #1a1f2e 0%, #070709 70%);
+      z-index: 9000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      padding: 40px 32px;
+      border-radius: 26px;
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .lock-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #f3d285;
+      margin-bottom: 6px;
+    }
+
+    .lock-logo span {
+      color: #fff;
+    }
+
+    .lock-subtitle {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 2px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.25s;
+    }
+
+    .lock-input:focus {
+      border-color: #f3d285;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3d285, #ff9d2e);
+      color: #141004;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .lock-btn:hover {
+      transform: scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    .lock-error {
+      color: #ff6b6b;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+
+    .shake {
+      animation: shakeAnim 0.35s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
     /* Background Giant Watermark */
     .bg-watermark {
       position: fixed;
@@ -168,10 +278,10 @@
 
     .nav-pill {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      padding: 10px 24px;
+      padding: 10px 22px;
       border-radius: 999px;
       backdrop-filter: blur(12px);
     }
@@ -180,10 +290,11 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       transition: color 0.3s;
+      white-space: nowrap;
     }
 
     .nav-pill button:hover,
@@ -194,7 +305,8 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Tombol Fullscreen Header */
@@ -216,6 +328,32 @@
       color: var(--accent);
     }
 
+    /* Tombol Install App (PWA) */
+    .btn-install {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s, filter 0.2s, background 0.5s ease;
+    }
+
+    .btn-install:hover {
+      transform: scale(1.05);
+      filter: brightness(1.08);
+    }
+
+    .btn-install.installed {
+      display: none;
+    }
+
     /* Search Bar */
     .search-wrapper {
       position: relative;
@@ -228,7 +366,7 @@
       padding: 9px 16px 9px 36px;
       border-radius: 999px;
       font-size: 13px;
-      width: 190px;
+      width: 170px;
       outline: none;
       backdrop-filter: blur(10px);
       transition: all 0.3s ease;
@@ -240,7 +378,7 @@
 
     .search-input:focus {
       border-color: var(--accent);
-      width: 230px;
+      width: 210px;
       background: rgba(0, 0, 0, 0.4);
     }
 
@@ -502,18 +640,19 @@
       border-radius: 20px;
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(10px);
-      max-width: 320px;
+      max-width: 340px;
     }
 
     .thumb-item {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       border: 2px solid transparent;
       opacity: 0.5;
       transition: all 0.3s ease;
+      position: relative;
     }
 
     .thumb-item.active {
@@ -543,6 +682,8 @@
     .stats-group {
       display: flex;
       gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .stat-box {
@@ -565,6 +706,28 @@
       font-size: 11px;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    .btn-more-games {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn-more-games:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.1);
     }
 
     /* ================= MODAL GAME FULLSCREEN ================= */
@@ -646,8 +809,8 @@
     @media (max-width: 960px) {
       header { padding: 18px 24px; justify-content: center; }
       .nav-pill { display: none; }
-      .search-input { width: 160px; }
-      .search-input:focus { width: 185px; }
+      .search-input { width: 150px; }
+      .search-input:focus { width: 180px; }
       main {
         grid-template-columns: 1fr;
         text-align: center;
@@ -673,6 +836,17 @@
     <div class="splash-hint">Klik di mana saja untuk layar penuh</div>
   </div>
 
+  <!-- Layar Kode Akses (ahmadci4) -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-logo">MASTER<span>LAGA</span></div>
+      <p class="lock-subtitle">Masukkan kode akses untuk membuka portal game</p>
+      <input type="password" id="access-code-input" class="lock-input" placeholder="Kode Akses..." autocomplete="off">
+      <button type="button" class="lock-btn" id="btn-unlock">MASUK</button>
+      <div class="lock-error" id="lock-error"></div>
+    </div>
+  </div>
+
   <div class="bg-watermark">MASTERLAGA</div>
 
   <header>
@@ -685,7 +859,8 @@
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="btn-fs-global" id="btn-fs-global" title="Mode Layar Penuh">⛶ Fullscreen</button>
-      <span class="badge-count" id="game-counter">1 / 4</span>
+      <button class="btn-install" id="btn-install" title="Install Aplikasi MASTERLAGA">⬇ Install App</button>
+      <span class="badge-count" id="game-counter">1 / 5</span>
     </div>
   </header>
 
@@ -733,6 +908,9 @@
         <h3 id="stat-2">ONLINE</h3>
         <p>Server Status</p>
       </div>
+      <button class="btn-more-games" onclick="openMoreGames()">
+        🎮 + Game Lainnya
+      </button>
     </div>
   </footer>
 
@@ -751,6 +929,45 @@
   </div>
 
   <script>
+    // ========================================================
+    // KONFIGURASI KODE AKSES
+    // ========================================================
+    const ACCESS_CODE = "ahmadci4";
+    const lockScreen = document.getElementById('lock-screen');
+    const lockCard = document.getElementById('lock-card');
+    const codeInput = document.getElementById('access-code-input');
+    const btnUnlock = document.getElementById('btn-unlock');
+    const lockError = document.getElementById('lock-error');
+
+    // Cek apakah sudah pernah memasukkan kode akses sebelumnya
+    if (localStorage.getItem('masterlaga_unlocked') === 'true') {
+      lockScreen.classList.add('hidden');
+    }
+
+    function verifyAccessCode() {
+      const val = codeInput.value.trim();
+      if (val === ACCESS_CODE) {
+        playClickSound(780, 0.12);
+        localStorage.setItem('masterlaga_unlocked', 'true');
+        lockError.textContent = '';
+        lockScreen.classList.add('hidden');
+        enterFullScreen();
+      } else {
+        playClickSound(220, 0.12);
+        lockError.textContent = 'Kode akses salah! Silakan coba lagi.';
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth; // trigger reflow untuk animasi
+        lockCard.classList.add('shake');
+        codeInput.value = '';
+        codeInput.focus();
+      }
+    }
+
+    btnUnlock.addEventListener('click', verifyAccessCode);
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyAccessCode();
+    });
+
     // ========================================================
     // DAFTAR GAME MASTERLAGA (MENGGUNAKAN GAMBAR LOKAL)
     // ========================================================
@@ -814,6 +1031,21 @@
         accentDark: "#241b05",
         stat1: "FULL",
         stat2: "ONLINE"
+      },
+      {
+        tab: "+ MORE GAMES",
+        category: "COLLECTION • ALL GENRES",
+        title: "LEBIH BANYAK GAME",
+        desc: "Ratusan game retro, konsol port, dan game browser lainnya jika salah satu game utama sedang gangguan.",
+        link: "https://bitrunlog.com/",
+        badge: "300+ GAME",
+        platform: "GAME CATALOG",
+        image: "images/gta.jpg",
+        bg: "radial-gradient(circle at 60% 45%, #2b1d5e 0%, #140d2b 55%, #07040f 100%)",
+        accent: "#a78bfa",
+        accentDark: "#1b0d42",
+        stat1: "300+",
+        stat2: "BACKUP"
       }
     ];
 
@@ -841,7 +1073,6 @@
       }
     }
 
-    // Aktifkan fullscreen otomatis pada klik pertama di mana saja (termasuk di splash screen)
     const autoFsHandler = () => {
       enterFullScreen();
       document.removeEventListener('click', autoFsHandler);
@@ -897,7 +1128,7 @@
       ).join('');
 
       thumbList.innerHTML = gamesData.map((g, i) => 
-        `<div class="thumb-item ${i === currentIndex ? 'active' : ''}" onclick="selectGame(${i})">
+        `<div class="thumb-item ${i === currentIndex ? 'active' : ''}" onclick="selectGame(${i})" title="${g.title}">
           <img src="${g.image}" alt="${g.title}">
         </div>`
       ).join('');
@@ -939,15 +1170,23 @@
     }
 
     // Buka Game di Modal Fullscreen
+    function openGameUrl(title, url) {
+      playClickSound(780, 0.12);
+      modalTitle.textContent = title;
+      gameIframe.src = url;
+      gameModal.style.display = 'flex';
+      enterFullScreen();
+    }
+
     btnPlay.addEventListener('click', (e) => {
       e.preventDefault();
       const game = gamesData[currentIndex];
-      playClickSound(780, 0.12);
-      modalTitle.textContent = game.title;
-      gameIframe.src = game.link;
-      gameModal.style.display = 'flex';
-      enterFullScreen();
+      openGameUrl(game.title, game.link);
     });
+
+    function openMoreGames() {
+      openGameUrl("KOLEKSI GAME LAINNYA", "https://bitrunlog.com/");
+    }
 
     function closeGameModal() {
       gameIframe.src = '';
@@ -1011,10 +1250,58 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (document.activeElement === searchInput || gameModal.style.display === 'flex') return;
+      if (
+        document.activeElement === searchInput ||
+        document.activeElement === codeInput ||
+        gameModal.style.display === 'flex' ||
+        !lockScreen.classList.contains('hidden')
+      ) return;
       if (e.key === 'ArrowRight') document.getElementById('btn-next').click();
       if (e.key === 'ArrowLeft') document.getElementById('btn-prev').click();
     });
+
+    // ================= FITUR INSTALL APP (PWA) =================
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btn-install');
+
+    if (window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: standalone)').matches) {
+      btnInstall.classList.add('installed');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.classList.remove('installed');
+    });
+
+    btnInstall.addEventListener('click', async () => {
+      playClickSound(680, 0.08);
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          btnInstall.classList.add('installed');
+        }
+        deferredPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+          alert('Untuk menginstall di iPhone:\n1. Tekan ikon Share (kotak dengan panah ke atas)\n2. Pilih "Add to Home Screen" / "Tambahkan ke Layar Utama"');
+        } else {
+          alert('Untuk menginstall MASTERLAGA:\nBuka menu browser (titik tiga) → pilih "Install app" / "Tambahkan ke layar utama".\n(Pastikan website dibuka lewat HTTPS / GitHub Pages)');
+        }
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      btnInstall.classList.add('installed');
+      deferredPrompt = null;
+    });
+
+    // Registrasi Service Worker (PWA)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
     renderNavigation();
     updateUI(0);
